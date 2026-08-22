@@ -144,7 +144,9 @@
                         FROM ROLES AS r
                         INNER JOIN USERS AS u
                         on r.rol_code = u.rol_code
-                        WHERE user_email = :userEmail AND user_pass = :userPass';
+                        WHERE user_email = :userEmail
+                         AND user_pass = :userPass
+                         AND user_state = 1';
                 $stmt = $this->dbh->prepare($sql);
                 $stmt->bindValue('userEmail', $this->getUserEmail());
                 $stmt->bindValue('userPass', sha1($this->getUserPass()));
